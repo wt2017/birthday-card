@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#fbf6ec">
+<meta name="robots" content="noindex,nofollow">
+<title>游乐媛 · 十六岁生日宴邀请函</title>
+<meta name="description" content="游文涛、汪芳诚邀您莅临游乐媛十六岁生日宴。拾光十六，为爱而聚。">
+<meta property="og:title" content="游乐媛 · 十六岁生日宴邀请函">
+<meta property="og:description" content="游文涛、汪芳诚邀您莅临游乐媛十六岁生日宴。拾光十六，为爱而聚。">
+<meta property="og:type" content="website">
+<meta itemprop="name" content="游乐媛 · 十六岁生日宴邀请函">
+<meta itemprop="description" content="游文涛、汪芳诚邀您莅临游乐媛十六岁生日宴。拾光十六，为爱而聚。">
+<script>document.documentElement.className += ' js';</script>
+<style>
+/* ============================================================
+   拾光 · 十六 —— 游乐媛十六岁生日宴邀请函
+   单文件、无外部依赖，适配微信内置浏览器
+   ============================================================ */
+
+:root{
+  --ivory:      #fbf6ec;
+  --ivory-deep: #f3e9d8;
+  --paper:      #fffbf3;
+  --blush:      #e6c2b9;
+  --blush-soft: #f5e4de;
+  --rose:       #b87872;
+  --rose-deep:  #8d5551;
+  --gold:       #b99356;
+  --gold-light: #e4cb99;
+  --gold-pale:  #f0e2c2;
+  --gold-deep:  #86642f;
+  --ink:        #3e352f;
+  --ink-soft:   #6f6157;
+  --dark:       #2d2520;
+  --serif: "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --latin: "Didot","Bodoni MT","Times New Roman",serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+[hidden]{ display:none !important; }
+
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  color-scheme:only light;
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, #fffdf8 0%, rgba(255,253,248,0) 60%),
+    var(--ivory);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body.gate-locked{ overflow:hidden; height:100vh; }
+body.lightbox-open{ overflow:hidden; }
+
+img{ display:block; max-width:100%; }
+p{ margin:0; }
+a{ color:inherit; -webkit-tap-highlight-color:transparent; }
+button{ font:inherit; color:inherit; }
+
+::selection{ background:var(--blush); color:#fff; }
+
+/* 通用装饰线 */
+.orn{
+  display:flex; align-items:center; justify-content:center;
+  gap:11px; margin:18px auto;
+}
+.orn::before,.orn::after{
+  content:""; width:54px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(185,147,86,.55));
+}
+.orn::after{ transform:scaleX(-1); }
+.orn i{
+  width:5px; height:5px; border:1px solid var(--gold);
+  transform:rotate(45deg); flex:none;
+}
+
+.gold-text{ color:var(--gold-deep); }
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .gold-text{
+    background:linear-gradient(112deg,#8a652d 0%,#c9a25f 28%,#f0dcaa 48%,#b98c4a 68%,#8f6a33 100%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+}
+
+/* ============================================================
+   封页 / 启封
+   ============================================================ */
+
+.gate{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse 65% 45% at 16% 8%, #fffdf7 0%, rgba(255,253,247,0) 62%),
+    radial-gradient(ellipse 70% 55% at 88% 96%, #f2dcd4 0%, rgba(242,220,212,0) 62%),
+    radial-gradient(ellipse 60% 40% at 80% 12%, #f8ecd7 0%, rgba(248,236,215,0) 65%),
+    #f8f0e3;
+  transition:transform 1.05s cubic-bezier(.76,0,.18,1), opacity .75s ease;
+  will-change:transform;
+  cursor:pointer;
+  -webkit-user-select:none; user-select:none;
+}
+.gate::before{
+  content:""; position:absolute; inset:12px;
+  border:1px solid rgba(185,147,86,.32);
+  pointer-events:none;
+}
+.gate::after{
+  content:""; position:absolute; inset:17px;
+  border:1px solid rgba(185,147,86,.12);
+  pointer-events:none;
+}
+.gate.open{
+  transform:translate3d(0,-105%,0);
+  opacity:0;
+  pointer-events:none;
+}
+.gate[hidden]{ display:none; }
+
+.gate-card{
+  position:relative; z-index:2;
+  width:min(84vw,358px);
+  min-height:min(71svh,548px);
+  padding:36px 28px 30px;
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  text-align:center;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,255,255,0) 42%),
+    linear-gradient(160deg,#fffdf8 0%,#faf2e4 58%,#f4e8d5 100%);
+  box-shadow:
+    0 34px 80px rgba(92,62,31,.16),
+    0 10px 28px rgba(92,62,31,.08),
+    0 0 0 1px rgba(255,255,255,.6) inset;
+  animation:cardIn 1.15s var(--ease) both .12s;
+  transition:transform .6s var(--ease), opacity .5s ease;
+  outline:none;
+}
+.gate.open .gate-card{ transform:scale(1.035); opacity:0; }
+@keyframes cardIn{
+  from{ opacity:0; transform:translate3d(0,26px,0) scale(.975); }
+  to{ opacity:1; transform:none; }
+}
+.gate-card::before{
+  content:""; position:absolute; inset:9px;
+  border:1px solid rgba(185,147,86,.55);
+  pointer-events:none;
+}
+.gate-card::after{
+  content:""; position:absolute; inset:14px;
+  border:1px solid rgba(185,147,86,.16);
+  pointer-events:none;
+}
+.gate-card > *{ position:relative; z-index:1; }
+
+.gate-branch{
+  position:absolute; z-index:1; width:min(46vw,190px);
+  color:var(--gold); opacity:.34; pointer-events:none;
+}
+.gate-branch--tl{ top:-10px; left:-18px; transform:rotate(8deg); }
+.gate-branch--br{ right:-22px; bottom:-14px; transform:rotate(188deg); }
+
+.gate-kicker{
+  font-family:var(--latin);
+  font-size:9px; letter-spacing:.42em; text-indent:.42em;
+  color:var(--gold-deep); text-transform:uppercase;
+}
+.gate-title{
+  margin:16px 0 0;
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(30px,9vw,38px);
+  letter-spacing:.14em; text-indent:.14em;
+  line-height:1.3;
+  color:var(--gold-deep);
+}
+.gate-title span{ font-size:.72em; padding:0 .08em; opacity:.75; }
+.gate-rule{
+  width:58px; height:1px; margin:15px auto 14px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.gate-name{
+  font-family:var(--serif); font-size:27px; letter-spacing:.24em; text-indent:.24em;
+  color:var(--ink);
+}
+.gate-sub{
+  margin-top:9px;
+  font-size:11px; letter-spacing:.3em; text-indent:.3em;
+  color:var(--ink-soft);
+}
+.gate-host{
+  font-family:var(--serif);
+  font-size:12px; letter-spacing:.2em; text-indent:.2em;
+  color:rgba(111,97,87,.92);
+  white-space:nowrap;
+}
+.gate-host em{
+  font-style:normal;
+  margin-left:.35em;
+  font-family:var(--sans);
+  font-size:9px; letter-spacing:.24em;
+  color:rgba(134,100,47,.72);
+}
+.gate-seal{
+  position:relative;
+  width:62px; height:62px; margin:24px auto 18px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%;
+  color:#fff8e9;
+  background:
+    radial-gradient(circle at 34% 28%,#d8b372 0%,#b88d4d 38%,#8e672f 100%);
+  box-shadow:
+    0 8px 18px rgba(120,83,34,.28),
+    0 1px 0 rgba(255,255,255,.5) inset,
+    0 0 0 1px rgba(120,83,34,.25);
+  font-family:var(--latin); font-size:22px; letter-spacing:.06em;
+  text-indent:.06em;
+}
+.gate-seal::before{
+  content:""; position:absolute; inset:5px;
+  border:1px dashed rgba(255,248,232,.62);
+  border-radius:50%;
+}
+.gate-seal::after{
+  content:""; position:absolute; inset:-7px;
+  border:1px solid rgba(185,147,86,.25);
+  border-radius:50%;
+}
+.gate-hint{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  font-size:11px; letter-spacing:.34em; text-indent:.34em;
+  color:var(--gold-deep);
+  animation:breathe 2.8s ease-in-out infinite;
+}
+.gate-hint::before,.gate-hint::after{
+  content:""; width:18px; height:1px; background:rgba(185,147,86,.45);
+}
+@keyframes breathe{ 50%{ opacity:.42; } }
+
+.spark{
+  position:fixed; z-index:120; width:5px; height:5px;
+  border-radius:50%; pointer-events:none;
+  will-change:transform,opacity;
+}
+
+/* ============================================================
+   首屏
+   ============================================================ */
+
+.hero{
+  position:relative; isolation:isolate;
+  min-height:100vh; min-height:100svh;
+  padding:0 24px calc(30px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 28%, rgba(244,226,218,.72) 0%, rgba(244,226,218,0) 66%),
+    radial-gradient(ellipse 60% 36% at 80% 86%, rgba(240,226,194,.4) 0%, rgba(240,226,194,0) 70%),
+    var(--ivory);
+}
+.hero::before{
+  content:"16";
+  position:absolute; z-index:-1; left:50%; top:37%;
+  transform:translate(-50%,-50%);
+  font-family:var(--latin); font-size:clamp(220px,66vw,300px);
+  line-height:1; letter-spacing:-.04em;
+  color:rgba(185,147,86,.065);
+  pointer-events:none;
+}
+.hero::after{
+  content:""; position:absolute; z-index:-1;
+  width:74vw; max-width:320px; aspect-ratio:1;
+  left:50%; top:40%; transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid rgba(185,147,86,.14);
+  box-shadow:0 0 0 18px rgba(185,147,86,.035);
+  pointer-events:none;
+}
+
+.hero-top{
+  width:100%; max-width:620px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:calc(22px + env(safe-area-inset-top));
+  font-family:var(--latin);
+  font-size:9px; letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(134,100,47,.78);
+}
+.hero-top span:first-child{ font-family:var(--serif); font-size:10px; letter-spacing:.28em; }
+
+.hero-main{
+  width:100%;
+  display:flex; flex-direction:column; align-items:center;
+  margin-top:clamp(16px,3.6vh,36px);
+}
+
+.eyebrow{
+  font-family:var(--latin);
+  font-size:9px; letter-spacing:.44em; text-indent:.44em;
+  text-transform:uppercase; text-align:center;
+  color:var(--gold-deep);
+}
+.eyebrow--dark{ color:var(--gold-light); }
+
+.portrait-wrap{
+  position:relative;
+  margin-top:clamp(20px,3.4vh,32px);
+}
+.portrait-halo{
+  position:absolute; left:50%; top:48%;
+  width:115%; height:96%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(230,194,185,.62) 0%,rgba(230,194,185,0) 68%);
+  filter:blur(10px);
+  pointer-events:none;
+}
+.portrait-frame{
+  position:relative;
+  width:clamp(210px,59vw,258px);
+  height:clamp(280px,78.67vw,344px);
+  aspect-ratio:3/4;
+  padding:7px;
+  border-radius:999px 999px 10px 10px;
+  background:linear-gradient(155deg,#fffdf7,#f4e8d4);
+  box-shadow:
+    0 24px 54px rgba(102,70,39,.16),
+    0 4px 14px rgba(102,70,39,.08),
+    0 0 0 1px rgba(185,147,86,.4);
+  transition:transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.portrait-frame::before{
+  content:""; position:absolute; inset:-9px;
+  border:1px solid rgba(185,147,86,.28);
+  border-radius:inherit;
+  pointer-events:none;
+}
+.portrait-frame::after{
+  content:""; position:absolute; inset:7px;
+  border:1px solid rgba(185,147,86,.4);
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:3;
+}
+.portrait-frame.has-photo{ cursor:zoom-in; }
+.portrait-frame.has-photo:active{ transform:scale(.985); }
+
+.portrait-inner{
+  position:relative; width:100%; height:100%;
+  overflow:hidden;
+  border-radius:inherit;
+  background:linear-gradient(165deg,#f8ede5,#ecd6cc);
+}
+.portrait{
+  position:absolute; inset:0; z-index:2;
+  width:100%; height:100%;
+  object-fit:cover; object-position:center 38%;
+  opacity:0; transform:scale(1.025);
+  transition:opacity .9s ease, transform 1.4s var(--ease);
+}
+.portrait-frame.has-photo .portrait{ opacity:1; transform:scale(1); }
+
+.portrait-fallback{
+  position:absolute; inset:0; z-index:1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px;
+  background:
+    radial-gradient(circle at 50% 34%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 48%),
+    linear-gradient(165deg,#f8ede6 0%,#f2ded5 55%,#e9cfc4 100%);
+  color:var(--gold-deep);
+  transition:opacity .55s ease, visibility .55s;
+}
+.portrait-frame.has-photo .portrait-fallback{ opacity:0; visibility:hidden; }
+.fallback-mark{
+  width:58px; height:58px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(134,100,47,.45);
+  border-radius:50%;
+  font-family:var(--serif); font-size:24px;
+  letter-spacing:0; text-indent:0;
+  color:var(--gold-deep);
+}
+.fallback-text{
+  font-family:var(--serif); font-size:12px;
+  letter-spacing:.34em; text-indent:.34em;
+  color:rgba(111,97,87,.9);
+}
+.fallback-en{
+  font-family:var(--latin); font-size:8px;
+  letter-spacing:.36em; text-indent:.36em;
+  color:rgba(134,100,47,.55);
+}
+
+.portrait-tag{
+  position:absolute; z-index:4; right:-16px; bottom:34px;
+  width:46px; height:46px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border-radius:50%;
+  background:linear-gradient(150deg,#d9b675,#a97f41);
+  color:#fff9eb;
+  box-shadow:0 9px 20px rgba(120,83,34,.28), 0 0 0 1px rgba(255,249,235,.35) inset;
+  transform:rotate(7deg);
+  font-family:var(--latin); line-height:1;
+}
+.portrait-tag b{ font-size:17px; font-weight:400; letter-spacing:.02em; }
+.portrait-tag small{ margin-top:4px; font-size:5px; letter-spacing:.16em; text-indent:.16em; }
+.portrait-tag::after{
+  content:""; position:absolute; left:50%; top:-14px;
+  width:1px; height:15px; background:rgba(185,147,86,.45);
+}
+
+.photo-caption{
+  margin-top:18px;
+  text-align:center;
+  font-family:var(--serif); font-size:12px;
+  letter-spacing:.24em; text-indent:.24em;
+  color:var(--ink-soft);
+}
+
+.hero-name{
+  margin:clamp(16px,2.6vh,24px) 0 0;
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(32px,9.6vw,40px);
+  letter-spacing:.2em; text-indent:.2em;
+  line-height:1.3;
+  color:var(--ink);
+}
+.hero-sub{
+  margin-top:6px;
+  font-size:11px; letter-spacing:.42em; text-indent:.42em;
+  color:var(--ink-soft);
+}
+.hero-tagline{
+  margin-top:clamp(15px,2.4vh,22px);
+  font-family:var(--serif); font-size:13px;
+  letter-spacing:.13em; text-indent:.13em;
+  color:rgba(111,97,87,.92);
+}
+
+.scroll-cue{
+  margin-top:auto; padding-top:clamp(24px,4vh,42px);
+  display:flex; flex-direction:column; align-items:center; gap:9px;
+  font-size:9px; letter-spacing:.32em; text-indent:.32em;
+  color:rgba(134,100,47,.8);
+}
+.scroll-cue::after{
+  content:""; width:1px; height:34px;
+  background:linear-gradient(180deg,rgba(185,147,86,.65),rgba(185,147,86,0));
+  animation:cueDrop 2.4s ease-in-out infinite;
+  transform-origin:top;
+}
+@keyframes cueDrop{
+  0%,100%{ transform:scaleY(.45); opacity:.4; }
+  50%{ transform:scaleY(1); opacity:.95; }
+}
+
+/* 首屏入场 */
+.hero .reveal{ opacity:0; transform:translate3d(0,18px,0); }
+body.opened .hero .reveal{
+  animation:heroRise 1s var(--ease) forwards;
+  animation-delay:calc(.12s + var(--i,0) * .11s);
+}
+@keyframes heroRise{ to{ opacity:1; transform:none; } }
+
+/* 花瓣 */
+.petals{ position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.petals i{
+  position:absolute; top:-10%;
+  left:var(--x,50%);
+  width:var(--size,7px); height:calc(var(--size,7px) * 1.7);
+  border-radius:62% 38% 58% 42%;
+  background:linear-gradient(150deg,rgba(230,194,185,.85),rgba(228,203,153,.42));
+  opacity:0;
+  animation:petalFall var(--dur,20s) linear var(--delay,0s) infinite;
+  will-change:transform;
+}
+.petals i.dot{
+  height:var(--size,7px); border-radius:50%;
+  background:rgba(185,147,86,.38);
+}
+@keyframes petalFall{
+  0%{ opacity:0; transform:translate3d(0,-8vh,0) rotate(0deg); }
+  8%{ opacity:.55; }
+  88%{ opacity:.35; }
+  100%{ opacity:0; transform:translate3d(var(--drift,40px),108vh,0) rotate(var(--rot,300deg)); }
+}
+
+/* ============================================================
+   通用版块
+   ============================================================ */
+
+.section{
+  position:relative;
+  padding:clamp(62px,10vh,96px) 24px;
+}
+.section-inner{ width:100%; max-width:540px; margin:0 auto; }
+.section-head{ text-align:center; }
+.section-title{
+  margin:13px 0 0;
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(22px,6.4vw,26px);
+  letter-spacing:.2em; text-indent:.2em;
+  color:var(--ink);
+}
+
+.js .section .reveal,
+.js .closing .reveal{
+  opacity:0; transform:translate3d(0,24px,0);
+  transition:opacity .9s ease, transform .9s var(--ease);
+  transition-delay:calc(var(--i,0) * .08s);
+}
+.js .section .reveal.in,
+.js .closing .reveal.in{ opacity:1; transform:none; }
+
+/* ============================================================
+   宴会信息
+   ============================================================ */
+
+.section--details{
+  background:
+    radial-gradient(ellipse 70% 48% at 50% 50%,rgba(255,253,247,.9) 0%,rgba(255,253,247,0) 72%),
+    linear-gradient(180deg,var(--ivory) 0%,#f9f1e4 50%,var(--ivory) 100%);
+}
+
+.detail-card{
+  position:relative;
+  margin-top:34px;
+  padding:36px 24px 30px;
+  text-align:center;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.28)),
+    var(--paper);
+  border:1px solid rgba(185,147,86,.36);
+  box-shadow:
+    0 20px 50px rgba(101,72,40,.08),
+    0 0 0 5px rgba(255,251,243,.55);
+}
+.corner{
+  position:absolute; width:17px; height:17px;
+  border-color:rgba(185,147,86,.65); border-style:solid;
+  pointer-events:none;
+}
+.corner--tl{ left:8px; top:8px; border-width:1px 0 0 1px; }
+.corner--tr{ right:8px; top:8px; border-width:1px 1px 0 0; }
+.corner--bl{ left:8px; bottom:8px; border-width:0 0 1px 1px; }
+.corner--br{ right:8px; bottom:8px; border-width:0 1px 1px 0; }
+
+.detail-label{
+  font-family:var(--latin);
+  font-size:8px; letter-spacing:.4em; text-indent:.4em;
+  text-transform:uppercase;
+  color:rgba(134,100,47,.72);
+}
+.detail-date{
+  margin-top:13px;
+  font-family:var(--serif);
+  font-size:clamp(22px,6.2vw,28px);
+  letter-spacing:.08em; text-indent:.08em;
+  line-height:1.5;
+  color:var(--ink);
+}
+.detail-time{
+  margin-top:7px;
+  font-size:12px; letter-spacing:.26em; text-indent:.26em;
+  color:var(--ink-soft);
+}
+.detail-divider{
+  display:flex; align-items:center; justify-content:center;
+  gap:10px; margin:24px auto;
+}
+.detail-divider::before,.detail-divider::after{
+  content:""; width:46px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(185,147,86,.5));
+}
+.detail-divider::after{ transform:scaleX(-1); }
+.detail-divider i{
+  width:4px; height:4px; border:1px solid var(--gold);
+  transform:rotate(45deg);
+}
+.venue-name{
+  margin-top:11px;
+  font-family:var(--serif); font-size:19px;
+  letter-spacing:.12em; text-indent:.12em;
+  color:var(--ink);
+}
+.venue-address{
+  margin:9px auto 0; max-width:300px;
+  font-size:12px; line-height:1.9;
+  color:var(--ink-soft);
+}
+.map-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:20px; padding:9px 21px;
+  border:1px solid rgba(185,147,86,.55);
+  border-radius:999px;
+  font-size:11px; letter-spacing:.2em; text-indent:.2em;
+  color:var(--gold-deep); text-decoration:none;
+  background:rgba(255,251,243,.6);
+  transition:background .3s ease, color .3s ease;
+}
+.map-btn:active{ background:var(--gold-deep); color:#fff; }
+.map-btn svg{ width:12px; height:12px; }
+
+.detail-note{
+  max-width:330px; margin:30px auto 0;
+  text-align:center;
+  font-family:var(--serif); font-size:13px;
+  line-height:2.05;
+  letter-spacing:.08em;
+  color:var(--ink-soft);
+}
+
+/* 倒计时 */
+.countdown-wrap{ margin-top:30px; text-align:center; }
+.countdown-label{
+  font-size:9px; letter-spacing:.34em; text-indent:.34em;
+  color:rgba(134,100,47,.8);
+}
+.countdown{
+  display:flex; align-items:flex-start; justify-content:center;
+  gap:clamp(14px,5vw,26px);
+  margin-top:14px;
+}
+.countdown[hidden]{ display:none; }
+.cd-item{ min-width:42px; }
+.cd-item b{
+  display:block;
+  font-family:var(--latin); font-weight:400;
+  font-size:26px; line-height:1.2;
+  letter-spacing:.02em;
+  color:var(--gold-deep);
+  font-variant-numeric:tabular-nums;
+}
+.cd-item span{
+  display:block; margin-top:3px;
+  font-size:9px; letter-spacing:.18em; text-indent:.18em;
+  color:var(--ink-soft);
+}
+
+/* ============================================================
+   父母寄语
+   ============================================================ */
+
+.section--letter{
+  background:
+    radial-gradient(ellipse 80% 50% at 22% 18%,rgba(245,228,222,.9) 0%,rgba(245,228,222,0) 68%),
+    linear-gradient(180deg,var(--ivory) 0%,#f8efe8 52%,var(--ivory) 100%);
+}
+.letter-paper{
+  position:relative;
+  margin-top:32px;
+  padding:42px clamp(24px,7vw,38px) 34px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,0) 55%),
+    #fbf0e9;
+  border:1px solid rgba(184,120,114,.24);
+  box-shadow:0 22px 50px rgba(120,83,58,.07);
+}
+.letter-paper::before{
+  content:""; position:absolute; inset:8px;
+  border:1px solid rgba(184,120,114,.12);
+  pointer-events:none;
+}
+.letter-mark{
+  position:absolute; right:22px; top:8px;
+  font-family:var(--latin); font-size:64px; line-height:1;
+  color:rgba(184,120,114,.16);
+  pointer-events:none;
+}
+.letter-body{
+  position:relative; z-index:1;
+  font-family:var(--serif);
+  font-size:14px; line-height:2.15;
+  letter-spacing:.05em;
+  color:#4b3e38;
+}
+.letter-body p + p{ margin-top:12px; }
+.letter-body p{ text-indent:2em; }
+.letter-body .salutation{ text-indent:0; }
+.letter-sign{
+  position:relative; z-index:1;
+  margin-top:26px;
+  text-align:right;
+  font-family:var(--serif);
+  font-size:13px; line-height:1.9;
+  letter-spacing:.08em;
+  color:var(--rose-deep);
+}
+.letter-sign small{
+  display:block;
+  margin-top:2px;
+  font-size:9px; letter-spacing:.25em;
+  color:rgba(141,85,81,.6);
+}
+.letter-flower{
+  display:block; width:38px; height:38px; margin:18px auto 0;
+  color:rgba(184,120,114,.55);
+}
+
+/* ============================================================
+   结尾
+   ============================================================ */
+
+.closing{
+  position:relative; overflow:hidden;
+  padding:clamp(76px,12vh,108px) 24px calc(36px + env(safe-area-inset-bottom));
+  text-align:center;
+  color:#f6ead5;
+  background:
+    radial-gradient(ellipse 70% 46% at 50% 4%,rgba(185,147,86,.2) 0%,rgba(185,147,86,0) 66%),
+    radial-gradient(ellipse 52% 38% at 12% 62%,rgba(184,120,114,.13) 0%,rgba(184,120,114,0) 70%),
+    linear-gradient(180deg,#3a2f28 0%,#2b231e 58%,#241d19 100%);
+}
+.closing::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle at 18% 22%,rgba(240,220,170,.75) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 76% 16%,rgba(240,220,170,.5) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 88% 48%,rgba(240,220,170,.34) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 31% 72%,rgba(240,220,170,.28) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 64% 84%,rgba(240,220,170,.4) 0 1px,transparent 1.6px);
+  opacity:.85; pointer-events:none;
+}
+.closing::after{
+  content:""; position:absolute; left:50%; bottom:-22%;
+  width:90vw; max-width:430px; aspect-ratio:1;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(240,220,170,.13) 0%,rgba(240,220,170,0) 66%);
+  pointer-events:none;
+}
+.closing-inner{ position:relative; z-index:1; max-width:520px; margin:0 auto; }
+
+.closing-poem{
+  margin:28px auto 0;
+  font-family:var(--serif);
+  font-size:clamp(21px,6vw,26px);
+  line-height:2;
+  letter-spacing:.15em; text-indent:.15em;
+  color:#f3e4c8;
+}
+.closing-await{
+  margin-top:22px;
+  font-size:10px; letter-spacing:.4em; text-indent:.4em;
+  color:rgba(228,203,153,.78);
+}
+.closing-names{
+  margin-top:34px;
+  font-family:var(--serif);
+  font-size:17px; letter-spacing:.14em; text-indent:.14em;
+  color:#f0dcb8;
+}
+.closing-names span{
+  display:inline-block; margin-left:8px;
+  font-family:var(--sans); font-size:10px;
+  letter-spacing:.26em; text-indent:.26em;
+  color:rgba(240,220,184,.62);
+}
+.rsvp{
+  margin-top:18px;
+  font-size:11px; letter-spacing:.08em;
+  color:rgba(246,234,213,.62);
+}
+.closing-monogram{
+  width:58px; height:58px; margin:0 auto;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(228,203,153,.4);
+  border-radius:50%;
+  font-family:var(--latin); font-size:18px;
+  color:var(--gold-light);
+  position:relative;
+}
+.closing-monogram::before{
+  content:""; position:absolute; inset:5px;
+  border:1px dashed rgba(228,203,153,.25);
+  border-radius:50%;
+}
+.closing-orn{
+  display:flex; align-items:center; justify-content:center;
+  gap:10px; margin:30px auto 0;
+  color:rgba(228,203,153,.5);
+}
+.closing-orn::before,.closing-orn::after{
+  content:""; width:52px; height:1px;
+  background:linear-gradient(90deg,transparent,currentColor);
+}
+.closing-orn::after{ transform:scaleX(-1); }
+.closing-orn i{
+  width:4px; height:4px; border:1px solid currentColor;
+  transform:rotate(45deg);
+}
+.footer{
+  position:relative; z-index:1;
+  margin-top:clamp(48px,8vh,70px);
+  font-family:var(--latin);
+  font-size:8px; letter-spacing:.3em; text-indent:.3em;
+  text-transform:uppercase;
+  color:rgba(246,234,213,.3);
+}
+
+/* ============================================================
+   照片大图
+   ============================================================ */
+
+.lightbox{
+  position:fixed; inset:0; z-index:200;
+  display:flex; align-items:center; justify-content:center;
+  padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+  background:rgba(22,17,14,.94);
+  opacity:0; visibility:hidden;
+  transition:opacity .35s ease, visibility .35s;
+}
+.lightbox.show{ opacity:1; visibility:visible; }
+.lightbox img{
+  max-width:100%; max-height:100%;
+  object-fit:contain;
+  border:1px solid rgba(228,203,153,.35);
+  box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+.lightbox-close{
+  position:absolute; top:calc(14px + env(safe-area-inset-top)); right:14px;
+  width:42px; height:42px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(228,203,153,.35);
+  border-radius:50%;
+  background:rgba(255,255,255,.04);
+  color:#f0dcb8;
+  font-size:21px; line-height:1;
+  cursor:pointer;
+}
+
+/* ============================================================
+   适配
+   ============================================================ */
+
+@media (max-width:360px){
+  .hero{ padding-left:18px; padding-right:18px; }
+  .section{ padding-left:18px; padding-right:18px; }
+  .portrait-tag{ right:-8px; }
+  .gate-card{ padding-left:22px; padding-right:22px; }
+  .letter-paper{ padding-left:22px; padding-right:22px; }
+  .eyebrow{ font-size:8px; letter-spacing:.26em; text-indent:.26em; }
+  .gate-kicker{ font-size:8px; letter-spacing:.25em; text-indent:.25em; }
+  .hero-top{ font-size:8px; letter-spacing:.22em; }
+  .footer{ letter-spacing:.2em; text-indent:.2em; }
+}
+
+@media (min-width:700px){
+  .hero{ padding-left:40px; padding-right:40px; }
+  .hero-main{ margin-top:20px; }
+  .portrait-frame{ width:280px; height:373px; }
+  .section{ padding-left:40px; padding-right:40px; }
+}
+
+/* 小屏短屏（如 320×568）压缩首屏，保证“向下翻阅”完整露出 */
+@media (max-width:340px) and (max-height:600px){
+  .hero{ padding-left:18px; padding-right:18px; }
+  .hero-top{ padding-top:calc(14px + env(safe-area-inset-top)); }
+  .hero-main{ margin-top:10px; }
+  .portrait-wrap{ margin-top:12px; }
+  .portrait-frame{ width:196px; height:261px; }
+  .photo-caption{ margin-top:12px; }
+  .hero-name{ margin-top:12px; font-size:30px; }
+  .hero-tagline{ margin-top:10px; }
+  .scroll-cue{ padding-top:16px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .hero .reveal{ opacity:1 !important; transform:none !important; }
+  .js .section .reveal,
+  .js .closing .reveal{ opacity:1; transform:none; }
+  .petals{ display:none; }
+}
+</style>
+</head>
+
+<body class="gate-locked">
+
+<noscript>
+  <style>
+    body.gate-locked{ overflow:auto; height:auto; }
+    .gate{ display:none; }
+    .hero .reveal{ opacity:1 !important; transform:none !important; }
+    .js .section .reveal,.js .closing .reveal{ opacity:1 !important; transform:none !important; }
+  </style>
+</noscript>
+
+<!-- ======================== 启封 ======================== -->
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="轻触启封，打开游乐媛十六岁生日宴邀请函">
+  <svg class="gate-branch gate-branch--tl" viewBox="0 0 200 260" fill="none" aria-hidden="true">
+    <path d="M10 250C52 214 74 168 82 112C88 70 108 34 150 6" stroke="currentColor" stroke-width=".8"/>
+    <path d="M82 112C62 104 46 88 40 66C62 70 78 88 82 112Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".7"/>
+    <path d="M88 80C106 68 118 52 121 32C101 40 89 58 88 80Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width=".7"/>
+    <path d="M66 152C46 150 28 138 18 119C40 118 59 132 66 152Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width=".7"/>
+    <path d="M102 52C120 48 136 34 143 16C123 20 108 33 102 52Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width=".7"/>
+    <circle cx="82" cy="112" r="2" fill="currentColor" fill-opacity=".5"/>
+    <circle cx="88" cy="80" r="1.6" fill="currentColor" fill-opacity=".4"/>
+    <circle cx="66" cy="152" r="1.6" fill="currentColor" fill-opacity=".4"/>
+  </svg>
+  <svg class="gate-branch gate-branch--br" viewBox="0 0 200 260" fill="none" aria-hidden="true">
+    <path d="M10 250C52 214 74 168 82 112C88 70 108 34 150 6" stroke="currentColor" stroke-width=".8"/>
+    <path d="M82 112C62 104 46 88 40 66C62 70 78 88 82 112Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".7"/>
+    <path d="M88 80C106 68 118 52 121 32C101 40 89 58 88 80Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width=".7"/>
+    <path d="M66 152C46 150 28 138 18 119C40 118 59 132 66 152Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width=".7"/>
+  </svg>
+
+  <div class="gate-card">
+    <div>
+      <p class="gate-kicker">Sweet Sixteen Invitation</p>
+      <h1 class="gate-title gold-text">拾光<span>·</span>十六</h1>
+      <div class="gate-rule"></div>
+      <p class="gate-name" data-bind="daughter">游乐媛</p>
+      <p class="gate-sub">十六岁生日宴 · 邀请函</p>
+    </div>
+    <p class="gate-host">
+      <span data-bind="father">游文涛</span> · <span data-bind="mother">汪芳</span><em>敬邀</em>
+    </p>
+    <div>
+      <div class="gate-seal" aria-hidden="true">16</div>
+      <p class="gate-hint">轻触启封</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== 首屏 ======================== -->
+<main id="main">
+  <section class="hero">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <header class="hero-top">
+      <span>游府 · 喜宴</span>
+      <span>Sweet 16</span>
+    </header>
+
+    <div class="hero-main">
+      <p class="eyebrow reveal" style="--i:0">A Celebration of Sixteen Years</p>
+
+      <div class="portrait-wrap reveal" style="--i:1">
+        <div class="portrait-halo" aria-hidden="true"></div>
+        <div class="portrait-frame" id="portraitFrame">
+          <div class="portrait-inner">
+            <div class="portrait-fallback" aria-hidden="true">
+              <span class="fallback-mark">媛</span>
+              <span class="fallback-text">她的十六岁</span>
+              <span class="fallback-en">A Portrait of Her</span>
+            </div>
+            <!-- 女儿照片：将照片命名为 photo.jpg 放在同目录（建议 3:4 竖版）
+                 或运行 node tools/embed-photo.js 你的照片.jpg 生成单文件版 -->
+            <img class="portrait" id="portrait" src="photo.jpg" alt="游乐媛的照片" width="780" height="1040">
+          </div>
+          <div class="portrait-tag" aria-hidden="true"><b>16</b><small>SWEET</small></div>
+        </div>
+      </div>
+
+      <p class="photo-caption reveal" style="--i:2" data-bind="photoCaption">我的女孩，十六岁快乐</p>
+
+      <h2 class="hero-name reveal" style="--i:3" data-bind="daughter">游乐媛</h2>
+      <p class="hero-sub reveal" style="--i:4">十六岁生日宴</p>
+      <p class="hero-tagline reveal" style="--i:5">十六年，是一束光慢慢长大。</p>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">向下翻阅</div>
+  </section>
+
+  <!-- ======================== 宴会信息 ======================== -->
+  <section class="section section--details" id="details">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="section-eyebrow eyebrow reveal" style="--i:0">The Celebration</p>
+        <h2 class="section-title reveal" style="--i:1">谨 定 于</h2>
+        <div class="orn reveal" style="--i:1" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="detail-card reveal" style="--i:2">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <p class="detail-label">Date &amp; Time</p>
+        <p class="detail-date" data-bind="dateText">佳期 · 择日敬告</p>
+        <p class="detail-time" data-bind="timeText">良辰 · 择时敬告</p>
+
+        <div class="detail-divider" aria-hidden="true"><i></i></div>
+
+        <p class="detail-label">Venue</p>
+        <p class="venue-name" data-bind="venueName">雅地 · 择址敬告</p>
+        <p class="venue-address" data-bind="venueAddress" data-empty-hide hidden></p>
+        <a class="map-btn" id="mapLink" href="#" target="_blank" rel="noopener" hidden>
+          查看地图
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="countdown-wrap reveal" style="--i:3" id="countdownWrap" hidden>
+        <p class="countdown-label">距离生日宴还有</p>
+        <div class="countdown" id="countdown">
+          <div class="cd-item"><b id="cdDay">00</b><span>天</span></div>
+          <div class="cd-item"><b id="cdHour">00</b><span>时</span></div>
+          <div class="cd-item"><b id="cdMin">00</b><span>分</span></div>
+          <div class="cd-item"><b id="cdSec">00</b><span>秒</span></div>
+        </div>
+      </div>
+
+      <p class="detail-note reveal" style="--i:4">
+        诚邀您拨冗莅临<br>
+        与我们一同见证她成长的刻度
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================== 父母寄语 ======================== -->
+  <section class="section section--letter">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="section-eyebrow eyebrow reveal" style="--i:0">A Letter to Our Girl</p>
+        <h2 class="section-title reveal" style="--i:1">写给我们的女儿</h2>
+        <div class="orn reveal" style="--i:1" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="letter-paper reveal" style="--i:2">
+        <span class="letter-mark" aria-hidden="true">“</span>
+        <div class="letter-body">
+          <p class="salutation">亲爱的女儿：</p>
+          <p>十六岁，是花苞初绽的年纪，也是你开始独自拥抱世界的起点。</p>
+          <p>从蹒跚学步到亭亭玉立，十六年的光阴，被你一寸一寸点亮。往后的路，愿你眼里有光，心中有海，永远勇敢，也永远被爱。</p>
+          <p>生日快乐，我们的宝贝。</p>
+        </div>
+        <div class="letter-sign">
+          爸爸 <span data-bind="father">游文涛</span> · 妈妈 <span data-bind="mother">汪芳</span>
+          <small>写于你十六岁的生日</small>
+        </div>
+        <svg class="letter-flower" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 20c-6-2-10-6-9-11 4-1 8 3 9 11Zm0 0c2-6 6-10 11-9 1 4-3 8-11 9Zm0 0c6 2 10 6 9 11-4 1-8-3-9-11Zm0 0c-2 6-6 10-11 9-1-4 3-8 11-9Z" stroke="currentColor" stroke-width=".8"/>
+          <circle cx="20" cy="20" r="1.6" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 结尾 ======================== -->
+  <section class="closing">
+    <div class="closing-inner">
+      <div class="closing-monogram reveal" style="--i:0" aria-hidden="true">16</div>
+      <p class="eyebrow eyebrow--dark reveal" style="--i:1;margin-top:18px">With Love &amp; Light</p>
+      <p class="closing-poem reveal" style="--i:2">愿以满室灯火<br>候您如约而至</p>
+      <p class="closing-await reveal" style="--i:3">期待您的到来</p>
+
+      <div class="closing-orn reveal" style="--i:3" aria-hidden="true"><i></i></div>
+
+      <p class="closing-names reveal" style="--i:4">
+        <span data-bind="father">游文涛</span> · <span data-bind="mother">汪芳</span>
+        <span>敬邀</span>
+      </p>
+      <p class="rsvp reveal" style="--i:5" data-bind="rsvpText" data-empty-hide hidden></p>
+    </div>
+    <p class="footer">Shiguang · Sweet Sixteen · With Love</p>
+  </section>
+</main>
+
+<!-- ======================== 照片大图 ======================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看照片" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">×</button>
+  <img id="lightboxImg" alt="游乐媛的照片">
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================
+     可修改的宴会信息
+     ----------------------------------------------------------
+     需要改的只有这一段。照片请命名为 photo.jpg 放在同目录，
+     或运行 node tools/embed-photo.js 你的照片.jpg 生成单文件版。
+     ========================================================== */
+  var CONFIG = {
+    daughter: '游乐媛',
+    father: '游文涛',
+    mother: '汪芳',
+
+    // 宴会日期 / 时间 / 地点：把下方文字换成实际信息即可
+    dateText: '佳期 · 择日敬告',
+    timeText: '良辰 · 择时敬告',
+    venueName: '雅地 · 择址敬告',
+    venueAddress: '',
+
+    // 可选：倒计时（ISO 时间，含时区），例如 '2026-12-20T18:00:00+08:00'
+    partyISO: '',
+
+    // 可选：地图链接，例如高德地图的分享链接
+    mapUrl: '',
+
+    // 可选：回复方式，例如 '敬请回复：游文涛 138-0000-0000'
+    rsvpText: '',
+
+    photoCaption: '我的女孩，十六岁快乐'
+  };
+
+  var body = document.body;
+  var gate = document.getElementById('gate');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 信息绑定 ---------- */
+  function bindText() {
+    var nodes = document.querySelectorAll('[data-bind]');
+    Array.prototype.forEach.call(nodes, function (el) {
+      var key = el.getAttribute('data-bind');
+      var value = CONFIG[key];
+      if (typeof value === 'string') {
+        el.textContent = value;
+        if (el.hasAttribute('data-empty-hide')) el.hidden = !value;
+      }
+    });
+
+    var mapLink = document.getElementById('mapLink');
+    if (mapLink) {
+      if (CONFIG.mapUrl) {
+        mapLink.href = CONFIG.mapUrl;
+        mapLink.hidden = false;
+      } else {
+        mapLink.hidden = true;
+      }
+    }
+
+    // 页面标题与分享描述（页面载入后同步；静态 meta 已写好）
+    if (CONFIG.daughter) {
+      document.title = CONFIG.daughter + ' · 十六岁生日宴邀请函';
+    }
+  }
+
+  /* ---------- 倒计时 ---------- */
+  function initCountdown() {
+    if (!CONFIG.partyISO) return;
+    var target = new Date(CONFIG.partyISO).getTime();
+    if (isNaN(target)) return;
+
+    var wrap = document.getElementById('countdownWrap');
+    var dayEl = document.getElementById('cdDay');
+    var hourEl = document.getElementById('cdHour');
+    var minEl = document.getElementById('cdMin');
+    var secEl = document.getElementById('cdSec');
+    if (!wrap || !dayEl) return;
+
+    wrap.hidden = false;
+
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        wrap.hidden = true;
+        return;
+      }
+      var sec = Math.floor(diff / 1000);
+      dayEl.textContent = pad(Math.floor(sec / 86400));
+      hourEl.textContent = pad(Math.floor(sec % 86400 / 3600));
+      minEl.textContent = pad(Math.floor(sec % 3600 / 60));
+      secEl.textContent = pad(sec % 60);
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  /* ---------- 照片 ---------- */
+  var portrait = document.getElementById('portrait');
+  var portraitFrame = document.getElementById('portraitFrame');
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxClose = document.getElementById('lightboxClose');
+
+  function markPhotoLoaded() {
+    if (portrait.naturalWidth > 0) {
+      portraitFrame.classList.add('has-photo');
+    }
+  }
+
+  if (portrait) {
+    portrait.addEventListener('load', markPhotoLoaded);
+    portrait.addEventListener('error', function () {
+      portraitFrame.classList.remove('has-photo');
+    });
+    if (portrait.complete) markPhotoLoaded();
+    window.setTimeout(markPhotoLoaded, 1200);
+  }
+
+  function openLightbox() {
+    if (!portraitFrame.classList.contains('has-photo')) return;
+    var src = portrait.currentSrc || portrait.src;
+    if (!src) return;
+    lightboxImg.src = src;
+    lightbox.classList.add('show');
+    lightbox.setAttribute('aria-hidden', 'false');
+    body.classList.add('lightbox-open');
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('show');
+    lightbox.setAttribute('aria-hidden', 'true');
+    body.classList.remove('lightbox-open');
+  }
+
+  if (portraitFrame) portraitFrame.addEventListener('click', openLightbox);
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('show')) closeLightbox();
+  });
+
+  /* ---------- 启封 ---------- */
+  var isOpen = false;
+
+  function burst(x, y) {
+    if (reduced) return;
+    var colors = ['#d8b372', '#f0dcaa', '#e6c2b9', '#fff6e3', '#b99356'];
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark';
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.background = colors[i % colors.length];
+      s.style.width = s.style.height = (3 + Math.random() * 5) + 'px';
+      document.body.appendChild(s);
+
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 36 + Math.random() * 104;
+      var dx = Math.cos(angle) * dist;
+      var dy = Math.sin(angle) * dist - 18;
+
+      if (s.animate) {
+        s.animate([
+          { transform: 'translate(-50%,-50%) scale(1)', opacity: .95 },
+          { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(0)', opacity: 0 }
+        ], {
+          duration: 650 + Math.random() * 550,
+          easing: 'cubic-bezier(.16,1,.3,1)',
+          fill: 'forwards'
+        });
+        (function (node) {
+          window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1300);
+        })(s);
+      } else {
+        s.parentNode.removeChild(s);
+      }
+    }
+  }
+
+  function openGate(e) {
+    if (isOpen) return;
+    isOpen = true;
+
+    var x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+    var y = e && e.clientY ? e.clientY : window.innerHeight / 2;
+    burst(x, y);
+
+    gate.classList.add('open');
+    gate.setAttribute('aria-hidden', 'true');
+
+    window.setTimeout(function () {
+      body.classList.remove('gate-locked');
+      body.classList.add('opened');
+    }, reduced ? 20 : 430);
+
+    window.setTimeout(function () {
+      gate.hidden = true;
+    }, reduced ? 60 : 1150);
+  }
+
+  if (gate) {
+    gate.addEventListener('click', openGate);
+    gate.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        openGate(e);
+      }
+    });
+  }
+
+  // 预览模式：index.html#preview 直接跳过封页，方便截图与排版检查
+  var preview = window.location.hash === '#preview';
+  if (preview) {
+    isOpen = true;
+    gate.hidden = true;
+    gate.classList.add('open');
+    body.classList.remove('gate-locked');
+    body.classList.add('opened');
+  }
+
+  /* ---------- 花瓣 ---------- */
+  (function makePetals() {
+    var host = document.getElementById('petals');
+    if (!host || reduced) return;
+    for (var i = 0; i < 13; i++) {
+      var p = document.createElement('i');
+      p.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
+      p.style.setProperty('--dur', (15 + Math.random() * 14).toFixed(1) + 's');
+      p.style.setProperty('--delay', (-Math.random() * 26).toFixed(1) + 's');
+      p.style.setProperty('--drift', (Math.random() * 90 - 45).toFixed(0) + 'px');
+      p.style.setProperty('--rot', (180 + Math.random() * 380).toFixed(0) + 'deg');
+      p.style.setProperty('--size', (4.5 + Math.random() * 5).toFixed(1) + 'px');
+      if (i % 4 === 0) p.className = 'dot';
+      host.appendChild(p);
+    }
+  })();
+
+  /* ---------- 滚动入场 ---------- */
+  (function initReveal() {
+    var nodes = document.querySelectorAll('.section .reveal, .closing .reveal');
+    if (!('IntersectionObserver' in window) || reduced) {
+      Array.prototype.forEach.call(nodes, function (el) { el.classList.add('in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    Array.prototype.forEach.call(nodes, function (el) { io.observe(el); });
+  })();
+
+  /* ---------- 启动 ---------- */
+  bindText();
+  initCountdown();
+})();
+</script>
+</body>
+</html>
