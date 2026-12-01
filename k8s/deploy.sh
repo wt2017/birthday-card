@@ -13,5 +13,7 @@ kubectl -n birthday create configmap birthday-card \
 
 kubectl apply -f "$DIR/deployment.yaml" -f "$DIR/service.yaml" -f "$DIR/ingress.yaml"
 
+# ConfigMap 内容变化不会自动重启 Pod，强制滚动一次确保立即加载新内容
+kubectl -n birthday rollout restart deploy/birthday-card
 kubectl -n birthday rollout status deploy/birthday-card --timeout=120s
 echo "OK -> https://token-develop.com/melody-birthday/"
