@@ -1,0 +1,23 @@
+# 复用 token-develop.com 主机与现有 TLS 证书（corp-site-tls）。
+# 不加 cert-manager 注解、不声明 tls 段：HTTPS 由 ingress-nginx 按 host 聚合的现有证书提供；
+# /melody-birthday（更长前缀）优先于 corp-site 的 /，互不影响。
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: birthday-card
+  namespace: birthday
+  labels:
+    app: birthday-card
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: token-develop.com
+      http:
+        paths:
+          - path: /melody-birthday
+            pathType: Prefix
+            backend:
+              service:
+                name: birthday-card
+                port:
+                  number: 80
