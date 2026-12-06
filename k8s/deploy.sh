@@ -11,6 +11,9 @@ kubectl -n birthday create configmap birthday-card \
   --from-file=index.html="$ROOT/index.html" \
   --dry-run=client -o yaml | kubectl apply -f -
 
+# nginx 配置（禁止缓存响应头）
+kubectl apply -f "$DIR/nginx-config.yaml"
+
 kubectl apply -f "$DIR/deployment.yaml" -f "$DIR/service.yaml" -f "$DIR/ingress.yaml"
 
 # ConfigMap 内容变化不会自动重启 Pod，强制滚动一次确保立即加载新内容

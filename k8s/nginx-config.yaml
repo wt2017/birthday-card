@@ -1,0 +1,28 @@
+# 覆盖 nginx 镜像自带的 default.conf：
+# 给邀请函页面加禁止缓存响应头，确保微信/手机端每次都回源拿最新内容。
+# （deployment 把这个 ConfigMap 以 subPath 挂到 /etc/nginx/conf.d/default.conf）
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: birthday-nginx-conf
+  namespace: birthday
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        # 永不允许客户端/代理缓存 HTML：微信内置浏览器也不会再用旧页面
+        location /melody-birthday/ {
+            add_header Cache-Control "no-store, no-cache, must-revalidate, max-age=0" always;
+            add_header Pragma "no-cache" always;
+            add_header Expires "Thu, 01 Jan 1970 00:00:00 GMT" always;
+            try_files $uri $uri/ =404;
+        }
+
+        location = /melody-birthday {
+            return 301 /melody-birthday/;
+        }
+    }

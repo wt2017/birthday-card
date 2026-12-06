@@ -61,7 +61,7 @@ body{
     radial-gradient(ellipse 80% 50% at 50% 0%, #f7fbff 0%, rgba(247,251,255,0) 60%),
     var(--ivory);
   font-family:var(--sans);
-  font-size:15px;
+  font-size:16px;
   line-height:1.8;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -181,7 +181,7 @@ button{ font:inherit; color:inherit; }
 
 .gate-kicker{
   font-family:var(--latin);
-  font-size:9px; letter-spacing:.42em; text-indent:.42em;
+  font-size:12px; letter-spacing:.24em; text-indent:.24em;
   color:var(--gold-deep); text-transform:uppercase;
 }
 .gate-title{
@@ -203,12 +203,12 @@ button{ font:inherit; color:inherit; }
 }
 .gate-sub{
   margin-top:9px;
-  font-size:11px; letter-spacing:.3em; text-indent:.3em;
+  font-size:13px; letter-spacing:.26em; text-indent:.26em;
   color:var(--ink-soft);
 }
 .gate-host{
   font-family:var(--serif);
-  font-size:12px; letter-spacing:.2em; text-indent:.2em;
+  font-size:14px; letter-spacing:.2em; text-indent:.2em;
   color:rgba(86,106,124,.92);
   white-space:nowrap;
 }
@@ -216,7 +216,7 @@ button{ font:inherit; color:inherit; }
   font-style:normal;
   margin-left:.35em;
   font-family:var(--sans);
-  font-size:9px; letter-spacing:.24em;
+  font-size:12px; letter-spacing:.2em;
   color:rgba(47,79,115,.72);
 }
 .gate-seal{
@@ -246,7 +246,7 @@ button{ font:inherit; color:inherit; }
 }
 .gate-hint{
   display:flex; align-items:center; justify-content:center; gap:9px;
-  font-size:11px; letter-spacing:.34em; text-indent:.34em;
+  font-size:13px; letter-spacing:.3em; text-indent:.3em;
   color:var(--gold-deep);
   animation:breathe 2.8s ease-in-out infinite;
 }
@@ -300,10 +300,10 @@ button{ font:inherit; color:inherit; }
   display:flex; align-items:center; justify-content:space-between;
   padding-top:calc(22px + env(safe-area-inset-top));
   font-family:var(--latin);
-  font-size:9px; letter-spacing:.3em; text-transform:uppercase;
+  font-size:12px; letter-spacing:.26em; text-transform:uppercase;
   color:rgba(47,79,115,.78);
 }
-.hero-top span:first-child{ font-family:var(--serif); font-size:10px; letter-spacing:.28em; }
+.hero-top span:first-child{ font-family:var(--serif); font-size:13px; letter-spacing:.24em; }
 
 .hero-main{
   width:100%;
@@ -313,7 +313,7 @@ button{ font:inherit; color:inherit; }
 
 .eyebrow{
   font-family:var(--latin);
-  font-size:9px; letter-spacing:.44em; text-indent:.44em;
+  font-size:12px; letter-spacing:.32em; text-indent:.32em;
   text-transform:uppercase; text-align:center;
   color:var(--gold-deep);
 }
@@ -397,13 +397,13 @@ button{ font:inherit; color:inherit; }
   color:var(--gold-deep);
 }
 .fallback-text{
-  font-family:var(--serif); font-size:12px;
-  letter-spacing:.34em; text-indent:.34em;
+  font-family:var(--serif); font-size:14px;
+  letter-spacing:.28em; text-indent:.28em;
   color:rgba(86,106,124,.9);
 }
 .fallback-en{
-  font-family:var(--latin); font-size:8px;
-  letter-spacing:.36em; text-indent:.36em;
+  font-family:var(--latin); font-size:12px;
+  letter-spacing:.28em; text-indent:.28em;
   color:rgba(47,79,115,.55);
 }
 
@@ -419,7 +419,7 @@ button{ font:inherit; color:inherit; }
   font-family:var(--latin); line-height:1;
 }
 .portrait-tag b{ font-size:17px; font-weight:400; letter-spacing:.02em; }
-.portrait-tag small{ margin-top:4px; font-size:5px; letter-spacing:.16em; text-indent:.16em; }
+.portrait-tag small{ margin-top:4px; font-size:9px; letter-spacing:.12em; text-indent:.12em; }
 .portrait-tag::after{
   content:""; position:absolute; left:50%; top:-14px;
   width:1px; height:15px; background:rgba(79,122,168,.45);
@@ -428,8 +428,8 @@ button{ font:inherit; color:inherit; }
 .photo-caption{
   margin-top:18px;
   text-align:center;
-  font-family:var(--serif); font-size:12px;
-  letter-spacing:.24em; text-indent:.24em;
+  font-family:var(--serif); font-size:14px;
+  letter-spacing:.2em; text-indent:.2em;
   color:var(--ink-soft);
 }
 
@@ -443,12 +443,12 @@ button{ font:inherit; color:inherit; }
 }
 .hero-sub{
   margin-top:6px;
-  font-size:11px; letter-spacing:.42em; text-indent:.42em;
+  font-size:13px; letter-spacing:.3em; text-indent:.3em;
   color:var(--ink-soft);
 }
 .hero-tagline{
   margin-top:clamp(15px,2.4vh,22px);
-  font-family:var(--serif); font-size:13px;
+  font-family:var(--serif); font-size:15px;
   letter-spacing:.13em; text-indent:.13em;
   color:rgba(86,106,124,.92);
 }
@@ -456,7 +456,7 @@ button{ font:inherit; color:inherit; }
 .scroll-cue{
   margin-top:auto; padding-top:clamp(24px,4vh,42px);
   display:flex; flex-direction:column; align-items:center; gap:9px;
-  font-size:9px; letter-spacing:.32em; text-indent:.32em;
+  font-size:12px; letter-spacing:.26em; text-indent:.26em;
   color:rgba(47,79,115,.8);
 }
 .scroll-cue::after{
@@ -563,7 +563,7 @@ body.opened .hero .reveal{
 
 .detail-label{
   font-family:var(--latin);
-  font-size:8px; letter-spacing:.4em; text-indent:.4em;
+  font-size:12px; letter-spacing:.3em; text-indent:.3em;
   text-transform:uppercase;
   color:rgba(47,79,115,.72);
 }
@@ -573,11 +573,12 @@ body.opened .hero .reveal{
   font-size:clamp(22px,6.2vw,28px);
   letter-spacing:.08em; text-indent:.08em;
   line-height:1.5;
+  white-space:pre-line;
   color:var(--ink);
 }
 .detail-time{
   margin-top:7px;
-  font-size:12px; letter-spacing:.26em; text-indent:.26em;
+  font-size:14px; letter-spacing:.2em; text-indent:.2em;
   color:var(--ink-soft);
 }
 .detail-divider{
@@ -601,7 +602,7 @@ body.opened .hero .reveal{
 }
 .venue-address{
   margin:9px auto 0; max-width:300px;
-  font-size:12px; line-height:1.9;
+  font-size:14px; line-height:1.9;
   color:var(--ink-soft);
 }
 .map-btn{
@@ -609,7 +610,7 @@ body.opened .hero .reveal{
   margin-top:20px; padding:9px 21px;
   border:1px solid rgba(79,122,168,.55);
   border-radius:999px;
-  font-size:11px; letter-spacing:.2em; text-indent:.2em;
+  font-size:13px; letter-spacing:.16em; text-indent:.16em;
   color:var(--gold-deep); text-decoration:none;
   background:rgba(245,250,255,.6);
   transition:background .3s ease, color .3s ease;
@@ -620,7 +621,7 @@ body.opened .hero .reveal{
 .detail-note{
   max-width:330px; margin:30px auto 0;
   text-align:center;
-  font-family:var(--serif); font-size:13px;
+  font-family:var(--serif); font-size:15px;
   line-height:2.05;
   letter-spacing:.08em;
   color:var(--ink-soft);
@@ -629,7 +630,7 @@ body.opened .hero .reveal{
 /* 倒计时 */
 .countdown-wrap{ margin-top:30px; text-align:center; }
 .countdown-label{
-  font-size:9px; letter-spacing:.34em; text-indent:.34em;
+  font-size:12px; letter-spacing:.26em; text-indent:.26em;
   color:rgba(47,79,115,.8);
 }
 .countdown{
@@ -649,7 +650,7 @@ body.opened .hero .reveal{
 }
 .cd-item span{
   display:block; margin-top:3px;
-  font-size:9px; letter-spacing:.18em; text-indent:.18em;
+  font-size:12px; letter-spacing:.14em; text-indent:.14em;
   color:var(--ink-soft);
 }
 
@@ -686,7 +687,7 @@ body.opened .hero .reveal{
 .letter-body{
   position:relative; z-index:1;
   font-family:var(--serif);
-  font-size:14px; line-height:2.15;
+  font-size:16px; line-height:2;
   letter-spacing:.05em;
   color:#34434f;
 }
@@ -698,14 +699,14 @@ body.opened .hero .reveal{
   margin-top:26px;
   text-align:right;
   font-family:var(--serif);
-  font-size:13px; line-height:1.9;
+  font-size:15px; line-height:1.9;
   letter-spacing:.08em;
   color:var(--rose-deep);
 }
 .letter-sign small{
   display:block;
   margin-top:2px;
-  font-size:9px; letter-spacing:.25em;
+  font-size:12px; letter-spacing:.2em;
   color:rgba(52,86,122,.6);
 }
 .letter-flower{
@@ -757,24 +758,24 @@ body.opened .hero .reveal{
 }
 .closing-await{
   margin-top:22px;
-  font-size:10px; letter-spacing:.4em; text-indent:.4em;
+  font-size:12px; letter-spacing:.3em; text-indent:.3em;
   color:rgba(169,196,224,.78);
 }
 .closing-names{
   margin-top:34px;
   font-family:var(--serif);
-  font-size:17px; letter-spacing:.14em; text-indent:.14em;
+  font-size:18px; letter-spacing:.14em; text-indent:.14em;
   color:#cfe0f2;
 }
 .closing-names span{
   display:inline-block; margin-left:8px;
-  font-family:var(--sans); font-size:10px;
-  letter-spacing:.26em; text-indent:.26em;
+  font-family:var(--sans); font-size:12px;
+  letter-spacing:.2em; text-indent:.2em;
   color:rgba(207,224,242,.62);
 }
 .rsvp{
   margin-top:18px;
-  font-size:11px; letter-spacing:.08em;
+  font-size:13px; letter-spacing:.08em;
   color:rgba(226,237,249,.62);
 }
 .closing-monogram{
@@ -809,7 +810,7 @@ body.opened .hero .reveal{
   position:relative; z-index:1;
   margin-top:clamp(48px,8vh,70px);
   font-family:var(--latin);
-  font-size:8px; letter-spacing:.3em; text-indent:.3em;
+  font-size:12px; letter-spacing:.12em; text-indent:.12em;
   text-transform:uppercase;
   color:rgba(226,237,249,.3);
 }
@@ -855,10 +856,10 @@ body.opened .hero .reveal{
   .portrait-tag{ right:-8px; }
   .gate-card{ padding-left:22px; padding-right:22px; }
   .letter-paper{ padding-left:22px; padding-right:22px; }
-  .eyebrow{ font-size:8px; letter-spacing:.26em; text-indent:.26em; }
-  .gate-kicker{ font-size:8px; letter-spacing:.25em; text-indent:.25em; }
-  .hero-top{ font-size:8px; letter-spacing:.22em; }
-  .footer{ letter-spacing:.2em; text-indent:.2em; }
+  .eyebrow{ font-size:11px; letter-spacing:.22em; text-indent:.22em; }
+  .gate-kicker{ font-size:11px; letter-spacing:.2em; text-indent:.2em; }
+  .hero-top{ font-size:11px; letter-spacing:.2em; }
+  .footer{ font-size:10px; letter-spacing:.02em; text-indent:.02em; }
 }
 
 @media (min-width:700px){
@@ -1000,7 +1001,7 @@ body.opened .hero .reveal{
         <span class="corner corner--br" aria-hidden="true"></span>
 
         <p class="detail-label">Date &amp; Time</p>
-        <p class="detail-date" data-bind="dateText">二〇二七年二月十日 · 正月初五</p>
+        <p class="detail-date" data-bind="dateText">二〇二七年二月十日<br>正月初五</p>
         <p class="detail-time" data-bind="timeText">午宴 11:00 入场</p>
 
         <div class="detail-divider" aria-hidden="true"><i></i></div>
@@ -1104,7 +1105,7 @@ body.opened .hero .reveal{
     mother: '汪芳',
 
     // 宴会日期 / 时间 / 地点：把下方文字换成实际信息即可
-    dateText: '二〇二七年二月十日 · 正月初五',
+    dateText: '二〇二七年二月十日\n正月初五',
     timeText: '午宴 11:00 入场',
     venueName: '天煌大酒店',
     venueAddress: '中餐一楼 · 东风厅',
