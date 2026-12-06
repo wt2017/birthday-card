@@ -14,6 +14,10 @@ data:
         root /usr/share/nginx/html;
         index index.html;
 
+        # 重定向用相对 Location：TLS 在 ingress 终止，nginx 只看到 http，
+        # 绝对重定向会被拼成 http://，导致微信里降级到明文 HTTP。
+        absolute_redirect off;
+
         # 永不允许客户端/代理缓存 HTML：微信内置浏览器也不会再用旧页面
         location /melody-birthday/ {
             add_header Cache-Control "no-store, no-cache, must-revalidate, max-age=0" always;
@@ -22,7 +26,11 @@ data:
             try_files $uri $uri/ =404;
         }
 
+        # 旧的无尾斜杠地址：301 同样要带禁缓存头，否则微信/浏览器会长期缓存这次跳转
         location = /melody-birthday {
+            add_header Cache-Control "no-store, no-cache, must-revalidate, max-age=0" always;
+            add_header Pragma "no-cache" always;
+            add_header Expires "Thu, 01 Jan 1970 00:00:00 GMT" always;
             return 301 /melody-birthday/;
         }
     }
