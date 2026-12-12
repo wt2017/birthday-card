@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成微信分享缩略图 · share.png</title>
+<style>
+  :root{
+    --ink:#2b3a47; --ink-soft:#566a7c; --line:rgba(79,122,168,.35);
+    --serif:"Songti SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{
+    margin:0; min-height:100vh; padding:40px 20px;
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    background:#eef5fc; color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.8;
+  }
+  h1{ margin:0; font-family:var(--serif); font-weight:400; font-size:22px; letter-spacing:.1em; }
+  p{ margin:0; max-width:560px; text-align:center; color:var(--ink-soft); }
+  code{ padding:1px 5px; border:1px solid var(--line); border-radius:3px; font-size:.92em; }
+  canvas{
+    width:min(600px,100%); height:auto; display:block;
+    border:1px solid var(--line); border-radius:4px;
+    box-shadow:0 18px 45px rgba(43,58,71,.14);
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:180px; padding:11px 26px;
+    border:1px solid rgba(79,122,168,.6); border-radius:999px;
+    background:#2f4f73; color:#eef6ff; text-decoration:none;
+    font-size:14px; letter-spacing:.14em; text-indent:.14em;
+    box-shadow:0 8px 20px rgba(47,79,115,.22);
+  }
+  .btn:active{ transform:translateY(1px); }
+  .note{ font-size:12.5px; }
+</style>
+</head>
+<body>
+
+<h1>微信分享缩略图</h1>
+<p>下面这张 600×600 的图会作为微信分享卡片的缩略图。点按钮下载，命名为 <code>share.png</code>，放到 <code>index.html</code> 同一目录即可。</p>
+
+<canvas id="canvas" width="600" height="600" aria-label="信封分享缩略图预览"></canvas>
+
+<a class="btn" id="download" href="#" download="share.png">下载 share.png</a>
+<p class="note">下载后请确认文件名是 <code>share.png</code>，与 <code>index.html</code> 同级；若用 deploy.sh 部署，会自动把它打进 ConfigMap。</p>
+
+<script>
+(function () {
+  'use strict';
+
+  var W = 600, H = 600;
+  var SERIF = '"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
+  var LATIN = '"Didot","Bodoni MT","Georgia","Times New Roman",serif';
+  var SANS  = '"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
+
+  var canvas = document.getElementById('canvas');
+  var ctx = canvas.getContext('2d');
+
+  function radial(x, y, r, c0, c1) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, c0);
+    g.addColorStop(1, c1);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // 按字距居中绘制文字
+  function drawSpaced(text, cx, cy, spacing) {
+    var chars = Array.from(text);
+    var widths = [];
+    var total = 0;
+    var i;
+    for (i = 0; i < chars.length; i++) {
+      widths.push(ctx.measureText(chars[i]).width);
+      total += widths[i] + spacing;
+    }
+    total -= spacing;
+    var x = cx - total / 2;
+    for (i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], x + widths[i] / 2, cy);
+      x += widths[i] + spacing;
+    }
+  }
+
+  function draw() {
+    // 底色
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#f6fbff');
+    bg.addColorStop(.58, '#e9f2fc');
+    bg.addColorStop(1, '#dbe7f4');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    radial(140, 90, 320, 'rgba(255,255,255,.95)', 'rgba(255,255,255,0)');
+    radial(510, 560, 340, 'rgba(185,207,230,.55)', 'rgba(185,207,230,0)');
+
+    // 双线边框
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(79,122,168,.30)';
+    ctx.strokeRect(20.5, 20.5, W - 41, H - 41);
+    ctx.strokeStyle = 'rgba(79,122,168,.13)';
+    ctx.strokeRect(26.5, 26.5, W - 53, H - 53);
+
+    // 信封
+    var ew = 460, eh = 316;
+    var ex = (W - ew) / 2, ey = (H - eh) / 2;
+    var flapH = eh * .54;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(43,58,71,.18)';
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 20;
+    roundRect(ex, ey, ew, eh, 5);
+    var bodyG = ctx.createLinearGradient(ex, ey, ex + ew, ey + eh);
+    bodyG.addColorStop(0, '#fbfdff');
+    bodyG.addColorStop(.55, '#eef5fc');
+    bodyG.addColorStop(1, '#dfeaf6');
+    ctx.fillStyle = bodyG;
+    ctx.fill();
+    ctx.restore();
+
+    roundRect(ex, ey, ew, eh, 5);
+    ctx.strokeStyle = 'rgba(79,122,168,.34)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    roundRect(ex + 10, ey + 10, ew - 20, eh - 20, 3);
+    ctx.strokeStyle = 'rgba(79,122,168,.14)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // 封口折页
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex + ew, ey);
+    ctx.lineTo(ex + ew / 2, ey + flapH);
+    ctx.closePath();
+    var flapG = ctx.createLinearGradient(0, ey, 0, ey + flapH);
+    flapG.addColorStop(0, '#f7fbff');
+    flapG.addColorStop(.55, '#eaf2fc');
+    flapG.addColorStop(1, '#d8e6f5');
+    ctx.fillStyle = flapG;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(79,122,168,.38)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // 折页文字
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.fillStyle = 'rgba(47,79,115,.62)';
+    ctx.font = '600 12px ' + SANS;
+    drawSpaced('SWEET SIXTEEN INVITATION', W / 2, ey + 42, 4);
+
+    ctx.fillStyle = '#2f4f73';
+    ctx.font = '400 32px ' + SERIF;
+    drawSpaced('拾光·十六', W / 2, ey + 88, 8);
+
+    // 火漆印
+    var sx = W / 2, sy = ey + flapH + 1, sr = 38;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(47,79,115,.35)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 8;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    var sealG = ctx.createRadialGradient(sx - 12, sy - 14, 5, sx, sy, sr);
+    sealG.addColorStop(0, '#7fa3c9');
+    sealG.addColorStop(.45, '#4a739e');
+    sealG.addColorStop(1, '#2f4f73');
+    ctx.fillStyle = sealG;
+    ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr - 8, 0, Math.PI * 2);
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = 'rgba(245,250,255,.62)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#eef6ff';
+    ctx.font = '400 27px ' + LATIN;
+    ctx.fillText('16', sx, sy + 1);
+
+    // 收件人
+    ctx.fillStyle = '#2b3a47';
+    ctx.font = '400 26px ' + SERIF;
+    drawSpaced('游乐媛 亲启', W / 2, ey + eh * .76, 4);
+
+    ctx.fillStyle = 'rgba(86,106,124,.9)';
+    ctx.font = '400 16px ' + SERIF;
+    drawSpaced('游文涛 · 汪芳 敬邀', W / 2, ey + eh * .9, 2);
+  }
+
+  draw();
+  document.getElementById('download').href = canvas.toDataURL('image/png');
+})();
+</script>
+</body>
+</html>

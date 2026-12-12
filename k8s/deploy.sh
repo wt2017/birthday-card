@@ -7,8 +7,15 @@ ROOT="$(dirname "$DIR")"
 
 kubectl create namespace birthday --dry-run=client -o yaml | kubectl apply -f -
 
-kubectl -n birthday create configmap birthday-card \
-  --from-file=index.html="$ROOT/index.html" \
+# 分享缩略图：存在就一起打进 ConfigMap（tools/share-card.html 生成）
+CM_ARGS=(--from-file=index.html="$ROOT/index.html")
+if [ -f "$ROOT/share.png" ]; then
+  CM_ARGS+=(--from-file=share.png="$ROOT/share.png")
+else
+  echo "提示：根目录没有 share.png，微信分享缩略图会退回到页面里的第一张图片。"
+fi
+
+kubectl -n birthday create configmap birthday-card "${CM_ARGS[@]}" \
   --dry-run=client -o yaml | kubectl apply -f -
 
 # nginx 配置（禁止缓存响应头）
