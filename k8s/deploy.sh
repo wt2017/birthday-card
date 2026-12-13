@@ -15,8 +15,10 @@ else
   echo "提示：根目录没有 share.png，微信分享缩略图会退回到页面里的第一张图片。"
 fi
 
+# server-side apply：不把整份内容写进 last-applied-configuration 注解，
+# 否则 index.html + share.png 会超过该注解 256KiB 的上限。
 kubectl -n birthday create configmap birthday-card "${CM_ARGS[@]}" \
-  --dry-run=client -o yaml | kubectl apply -f -
+  --dry-run=client -o yaml | kubectl apply --server-side --force-conflicts -f -
 
 # nginx 配置（禁止缓存响应头）
 kubectl apply -f "$DIR/nginx-config.yaml"
